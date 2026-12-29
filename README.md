@@ -95,7 +95,7 @@ The API serves the built client from the same origin in production, so the clien
 - **Build environment:** `VITE_API_URL=/api`
 - **Runtime environment:** `NODE_ENV=production`, a generated `JWT_SECRET`, and an Atlas `MONGODB_URI`
 
-To deploy it, push the repository to GitHub, open Render, create a **Blueprint Instance**, and select this repository. Render reads `render.yaml`, generates `JWT_SECRET`, and asks you to enter `MONGODB_URI`. Create an Atlas database user and add an appropriate hosting network entry before deploying. The service deploys on the free plan; its database remains in Atlas.
+To deploy it, push the repository to GitHub, open Render, create a **Blueprint Instance**, and select this repository. Render reads `render.yaml`, generates `JWT_SECRET`, and asks you to enter `MONGODB_URI`. Create an Atlas database user and add an appropriate hosting network entry before deploying. The service deploys on the free plan; its database remains in Atlas. The local Atlas URI shape is shown as a commented example in `server/.env.example`; keep the completed URI only in `server/.env` or the hosting provider's secret settings.
 
 The server binds to `0.0.0.0` and the host-provided `PORT`. Atlas also requires a database user and an appropriate network access list entry for the hosting service. Keep the connection string and JWT secret in the host's secret settings, not in Git. See the [Atlas application connection guide](https://www.mongodb.com/docs/atlas/driver-connection/).
 
