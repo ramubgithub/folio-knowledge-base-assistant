@@ -87,7 +87,7 @@ npm run dev:web   # Start only the client
 
 ## Live deployment
 
-The API can serve the built client from the same origin in production, so the client and API can run as one Node web service. A host such as Render can use:
+The API serves the built client from the same origin in production, so the client and API can run as one Node web service. This repository includes a [Render Blueprint](./render.yaml) with the following settings:
 
 - **Build command:** `npm ci && npm run build`
 - **Start command:** `npm start`
@@ -95,9 +95,11 @@ The API can serve the built client from the same origin in production, so the cl
 - **Build environment:** `VITE_API_URL=/api`
 - **Runtime environment:** `NODE_ENV=production`, a generated `JWT_SECRET`, and an Atlas `MONGODB_URI`
 
+To deploy it, push the repository to GitHub, open Render, create a **Blueprint Instance**, and select this repository. Render reads `render.yaml`, generates `JWT_SECRET`, and asks you to enter `MONGODB_URI`. Create an Atlas database user and add an appropriate hosting network entry before deploying. The service deploys on the free plan; its database remains in Atlas.
+
 The server binds to `0.0.0.0` and the host-provided `PORT`. Atlas also requires a database user and an appropriate network access list entry for the hosting service. Keep the connection string and JWT secret in the host's secret settings, not in Git. See the [Atlas application connection guide](https://www.mongodb.com/docs/atlas/driver-connection/).
 
-The repository needs to be pushed to a Git provider and connected to the host before it can receive a public URL. This workspace currently has no Git remote or hosting account connected.
+The repository needs to be pushed to GitHub and connected to Render before it can receive a public URL. The source code is ready, but this workspace does not have a Render account connected.
 
 ## API overview
 
