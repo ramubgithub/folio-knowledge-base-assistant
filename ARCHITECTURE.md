@@ -66,3 +66,5 @@ For questions, the server first loads the document with both the document ID and
 ## Scaling path
 
 For long files, split extracted text into overlapping chunks, store chunk metadata, compute embeddings, and retrieve only the most relevant chunks. Include page or section citations in stored answers. Move original files to private object storage, persist upload jobs, and process extraction asynchronously. Add cursor pagination and indexes based on query plans, then consider a dedicated search service when MongoDB text indexes are no longer sufficient. Production deployment should also use managed secrets, TLS, structured logs, metrics, backups, and a restrictive CORS origin.
+
+In production the Express service can serve the Vite `client/dist` bundle from the same origin as `/api`. This avoids separate frontend and API origin configuration for a single-service deployment. The service binds to the platform-provided `PORT` on `0.0.0.0`; MongoDB must be a reachable managed instance rather than the local development default.

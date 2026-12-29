@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import { fileURLToPath } from 'node:url';
 import { env } from './config/env.js';
 import { requireAuth } from './middleware/auth.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -25,5 +26,15 @@ app.use('/api/documents', requireAuth, documentRouter);
 app.use('/api/ask', requireAuth, askLimiter, askRouter);
 app.use('/api/history', requireAuth, historyRouter);
 app.use('/api/dashboard', requireAuth, dashboardRouter);
-app.use((_request, _response, next) => next(new ApiError(404, 'This API route does not exist.', 'ROUTE_NOT_FOUND')));
+app.use('/api', (_request, _response, next) => next(new ApiError(404, 'This API route does not exist.', 'ROUTE_NOT_FOUND')));
+
+if (env.NODE_ENV === 'production') {
+  const clientDist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
+  app.use(express.static(clientDist));
+  app.get('*', (_request, response, next) => {
+    response.sendFile('index.html', { root: clientDist }, (error) => { if (error) next(error); });
+  });
+}
+
+app.use((_request, _response, next) => next(new ApiError(404, 'This route does not exist.', 'ROUTE_NOT_FOUND')));
 app.use(errorHandler);

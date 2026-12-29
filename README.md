@@ -85,6 +85,20 @@ npm run dev:api   # Start only the API
 npm run dev:web   # Start only the client
 ```
 
+## Live deployment
+
+The API can serve the built client from the same origin in production, so the client and API can run as one Node web service. A host such as Render can use:
+
+- **Build command:** `npm ci && npm run build`
+- **Start command:** `npm start`
+- **Health check:** `/api/health`
+- **Build environment:** `VITE_API_URL=/api`
+- **Runtime environment:** `NODE_ENV=production`, a generated `JWT_SECRET`, and an Atlas `MONGODB_URI`
+
+The server binds to `0.0.0.0` and the host-provided `PORT`. Atlas also requires a database user and an appropriate network access list entry for the hosting service. Keep the connection string and JWT secret in the host's secret settings, not in Git. See the [Atlas application connection guide](https://www.mongodb.com/docs/atlas/driver-connection/).
+
+The repository needs to be pushed to a Git provider and connected to the host before it can receive a public URL. This workspace currently has no Git remote or hosting account connected.
+
 ## API overview
 
 All routes are prefixed with `/api`.

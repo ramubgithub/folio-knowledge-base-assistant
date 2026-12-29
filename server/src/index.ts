@@ -5,7 +5,7 @@ import mongoose from 'mongoose';
 
 try {
   await connectDatabase();
-  const server = app.listen(env.PORT, () => console.info(`API listening on http://localhost:${env.PORT}`));
+  const server = app.listen(env.PORT, '0.0.0.0', () => console.info(`Folio listening on http://localhost:${env.PORT}`));
   server.on('error', (error: NodeJS.ErrnoException) => {
     if (error.code === 'EADDRINUSE') {
       console.error(`Port ${env.PORT} is already in use. Stop the existing server or set PORT to a free port in server/.env.`);
