@@ -29,3 +29,10 @@ These are implementation issues found while building and reviewing the user flow
 - **Root cause:** `TextDecoder` throws before a document can be saved.
 - **Investigation:** Followed the text extraction exception through the async route and central error handler.
 - **Solution:** Convert decode failures into a `422` response explaining that the file should be saved as UTF-8. No partially extracted document is created.
+
+## 5. Starting a second API process on the same port
+
+- **Problem:** Starting the API while another instance is listening on port 4000 raises `EADDRINUSE` and previously printed an unhandled server error stack.
+- **Root cause:** A compiled API process was still running from an earlier `npm run start` command.
+- **Investigation:** Checked the listener for port 4000 and found an existing `node dist/index.js` process launched by npm.
+- **Solution:** The API now prints a direct port-conflict message and exits cleanly. Stop the older process with `Ctrl+C`, or configure a free `PORT` and matching client `VITE_API_URL` as described in the README.

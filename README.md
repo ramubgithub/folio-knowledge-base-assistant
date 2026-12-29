@@ -53,6 +53,10 @@ The implementation follows the assessment stack: React and TypeScript in the bro
 
    Open [http://localhost:5173](http://localhost:5173). The API listens on port `4000` and exposes a health endpoint at `/api/health`.
 
+### Port 4000 is already in use
+
+Stop the older API process in the terminal that started it with `Ctrl+C`, then rerun `npm run dev`. To keep the older process running, set `PORT=4001` in `server/.env`, set `VITE_API_URL=http://localhost:4001/api` in `client/.env`, and restart the dev processes.
+
 ## Environment variables
 
 The API reads `server/.env`. The browser client optionally reads `client/.env` at build time.
