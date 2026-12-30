@@ -101,6 +101,16 @@ The server binds to `0.0.0.0` and the host-provided `PORT`. Atlas also requires 
 
 The repository needs to be pushed to GitHub and connected to Render before it can receive a public URL. The source code is ready, but this workspace does not have a Render account connected.
 
+### Vercel
+
+The repository includes a Vercel configuration for the Vite client and the Express API. Import the GitHub repository into Vercel and deploy from the repository root. Set these production environment variables in the Vercel project before deployment:
+
+- `MONGODB_URI`: a reachable MongoDB Atlas connection string.
+- `JWT_SECRET`: a private random value at least 24 characters long.
+- `OPENAI_API_KEY`: optional; leave empty to use local passage search.
+
+The client uses the same-origin `/api` path in production. Vercel runs the Express app as a function and the app connects to MongoDB on request. MongoDB Atlas must allow connections from the deployed service.
+
 ## API overview
 
 All routes are prefixed with `/api`.

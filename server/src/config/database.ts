@@ -1,8 +1,17 @@
 import mongoose from 'mongoose';
 import { env } from './env.js';
 
-export async function connectDatabase() {
+let connection: Promise<void> | undefined;
+
+export async function connectDatabase(): Promise<void> {
+  if (mongoose.connection.readyState === 1) return;
+
   mongoose.set('strictQuery', true);
-  await mongoose.connect(env.MONGODB_URI);
-  console.info('Connected to MongoDB');
+  connection ??= mongoose.connect(env.MONGODB_URI)
+    .then(() => { console.info('Connected to MongoDB'); })
+    .catch((error: unknown) => {
+      connection = undefined;
+      throw error;
+    });
+  await connection;
 }

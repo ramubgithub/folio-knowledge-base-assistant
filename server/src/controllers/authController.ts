@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import rateLimit from 'express-rate-limit';
 import { User } from '../models/User.js';
@@ -8,7 +8,14 @@ import { ApiError } from '../utils/ApiError.js';
 import { authenticateUser, createToken, publicUser, registerUser } from '../services/authService.js';
 
 export const authRouter = Router();
-const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: { code: 'RATE_LIMITED', message: 'Too many sign in attempts. Please wait a few minutes and try again.' } } });
+const createRateLimiter = rateLimit as unknown as (options: {
+  windowMs: number;
+  limit: number;
+  standardHeaders: 'draft-7';
+  legacyHeaders: false;
+  message: { error: { code: string; message: string } };
+}) => RequestHandler;
+const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: { code: 'RATE_LIMITED', message: 'Too many sign in attempts. Please wait a few minutes and try again.' } } });
 
 const signupSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters.').max(80),
