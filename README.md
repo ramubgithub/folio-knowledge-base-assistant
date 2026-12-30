@@ -103,6 +103,8 @@ The repository needs to be pushed to GitHub and connected to Render before it ca
 
 ### Vercel
 
+**Live deployment:** [folio-knowledge-base-assistant.vercel.app](https://folio-knowledge-base-assistant.vercel.app/)
+
 The repository includes a Vercel configuration for the Vite client and the Express API. Import the GitHub repository into Vercel and deploy from the repository root. Set these production environment variables in the Vercel project before deployment:
 
 - `MONGODB_URI`: a reachable MongoDB Atlas connection string.
